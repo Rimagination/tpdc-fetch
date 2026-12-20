@@ -10,6 +10,14 @@
   [这是什么](#这是什么) · [能做什么](#能做什么) · [开始使用](#开始使用) · [常见问题](#常见问题) · [使用边界](#使用边界)
 </div>
 
+**Search and download datasets from the National Tibetan Plateau Data Center (TPDC).** Ask your agent to compare dataset dates, coverage and access requirements before downloading. Sign-in or approval may be required by the data provider.
+
+> 查找覆盖青藏高原的土地覆盖数据。先列出年份、空间分辨率和访问权限，暂不下载。
+
+> Find land cover datasets for the Tibetan Plateau. Compare years, spatial resolution and access conditions. Show the dataset IDs before downloading anything.
+
+[Skill instructions](SKILL.md) · [任务示例 / Examples](examples/)
+
 ## 这是什么
 
 TPDC Fetch 是一个面向[国家青藏高原科学数据中心](https://data.tpdc.ac.cn)（TPDC）的 Skill：检索、筛选、查阅、下载数据集，一句话就能跑完，Claude Code、Codex、Cursor、ZCode、Qoder、WorkBuddy 等支持 Skill 的 AI Agent 均可直接调用。
