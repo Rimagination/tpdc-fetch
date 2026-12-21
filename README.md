@@ -5,18 +5,39 @@
   <img alt="Python" src="https://img.shields.io/badge/python-3.8%2B-0EA5E9?style=flat-square" />
   <img alt="Unofficial" src="https://img.shields.io/badge/unofficial-community%20tool-64748B?style=flat-square" />
 
-  用自然语言获取 TPDC 科学数据的 AI Agent Skill。
-
-  [这是什么](#这是什么) · [能做什么](#能做什么) · [开始使用](#开始使用) · [常见问题](#常见问题) · [使用边界](#使用边界)
 </div>
 
-**Search and download datasets from the National Tibetan Plateau Data Center (TPDC).** Ask your agent to compare dataset dates, coverage and access requirements before downloading. Sign-in or approval may be required by the data provider.
+# TPDC Fetch
 
-> 查找覆盖青藏高原的土地覆盖数据。先列出年份、空间分辨率和访问权限，暂不下载。
+**简体中文** · [English](./README.en.md)
 
-> Find land cover datasets for the Tibetan Plateau. Compare years, spatial resolution and access conditions. Show the dataset IDs before downloading anything.
+**用自然语言检索国家青藏高原科学数据中心（TPDC）的数据集，比较时间范围、分辨率与访问条件，再下载获准使用的文件。**
 
-[Skill instructions](SKILL.md) · [任务示例 / Examples](examples/)
+[开始使用](#开始使用) · [访问权限](#访问权限) · [常见问题](#常见问题) · [任务示例](examples/)
+
+<a href="./assets/desert-download-result.webp"><img src="./assets/desert-download-result-thumb.webp" width="620" alt="下载完成：43 个文件、7.3 MB，附数据说明、manifest 与引用"></a>
+
+上图是一次沙漠分布数据下载结果。点开可核对文件数、数据说明和引用信息。
+
+## 开始使用
+
+需要 Python 3.8+ 和网络连接。公开检索可先做，下载前再按数据集要求登录或申请。把下面的安装指令发给支持 Skill 的 Agent。
+
+```text
+帮我安装 https://github.com/Rimagination/tpdc-fetch
+```
+
+### 先找数据
+
+```text
+查找覆盖青藏高原的土地覆盖数据，列出 ID、年份、空间分辨率和访问权限，暂不下载。
+```
+
+对照 TPDC 原始说明检查年份和覆盖范围。缺少投影基准时保留未知，再用 `status` 检查访问条件。
+
+### 再下载已获授权的数据
+
+> 使用tpdc-fetch下载中国1:200万沙漠分布图（1974）
 
 ## 这是什么
 
@@ -36,21 +57,27 @@ TPDC Fetch 是一个面向[国家青藏高原科学数据中心](https://data.tp
 | 下登录数据 | “用我的 Cookie 下这个数据集” | `--cookie` 或 `TPDC_COOKIE`；会话 Cookie 读不到时用 `--token` / `TPDC_TOKEN` |
 | 引用 | “给我这个数据集的 BibTeX” | `CITATION.txt` / BibTeX |
 
-## 开始使用
+## 你会得到什么
 
-**一句话安装到 Agent：**
+- `DATASET_DESCRIPTION.md` — TPDC 原始数据说明；
+- `manifest.json` — ID、DOI、访问级别、逐文件大小 / SHA256；
+- `CITATION.txt` — 可直接粘贴的引用。
 
-> 帮我安装这个skill：https://github.com/Rimagination/tpdc-fetch
+## 访问权限
 
-**查找数据：**
+| 级别 | 含义 | 工具怎么做 |
+|---|---|---|
+| **A** | 开放，免登录 | 直接拿 FTP 账号下载 |
+| **B** | 需要登录 | 用浏览器 Cookie：`--cookie` 或 `TPDC_COOKIE`；Cookie 是 httpOnly 时改用 Bearer 令牌：`--token` 或 `TPDC_TOKEN` |
+| **C** | 需要申请 | 只给页面链接，不绕过申请 |
 
-> 使用tpdc-fetch检索一下有多少跟沙漠有关的数据集？
+标签不等于实际权限：有的 B 类数据集登录后仍会返回「未查询到对应 FTP 账户」——那说明还需要单独申请，登录本身不够；也有的 C 类数据集对已授权账号可以直接下。以接口实际返回为准，工具会把服务端原因原样报出来。拿不准就用 `status <id>` 探测一遍，它会区分「无权限」和「服务端瞬时错误」这两种看起来一样的东西。
 
-**下载数据：**
+## 使用边界
 
-> 使用tpdc-fetch下载中国1:200万沙漠分布图（1974）
+非官方工具，与 TPDC 无隶属关系；用的是网页内部接口，可能随时变更；不绕过登录/申请。密码永不经过工具——登录发生在 TPDC 自己的页面上；`auth` 只把几小时有效的会话令牌存在本机 `~/.tpdc-fetch/credentials.json`（`auth --logout/--purge` 随时清除），不运行 `auth` 则凭据只在内存里、不落盘；实时面板与登录浏览器只绑定 127.0.0.1。数据版权与引用以 TPDC 页面为准。
 
-<a href="./assets/desert-download-result.webp"><img src="./assets/desert-download-result-thumb.webp" width="620" alt="下载完成：43 个文件、7.3 MB，附数据说明、manifest 与引用"></a>
+## 进度与命令行
 
 **显示进度条：**
 
@@ -72,35 +99,15 @@ python scripts/tpdc.py download <metadataId> --out ./data
 
 常用参数：`--workers 4`、`--include/--exclude`、`--metadata-only`、`--dry-run`、`--sha256`。
 
-## 你会得到什么
-
-- `DATASET_DESCRIPTION.md` — TPDC 原始数据说明；
-- `manifest.json` — ID、DOI、访问级别、逐文件大小 / SHA256；
-- `CITATION.txt` — 可直接粘贴的引用。
-
-## 访问权限
-
-| 级别 | 含义 | 工具怎么做 |
-|---|---|---|
-| **A** | 开放，免登录 | 直接拿 FTP 账号下载 |
-| **B** | 需要登录 | 用浏览器 Cookie：`--cookie` 或 `TPDC_COOKIE`；Cookie 是 httpOnly 时改用 Bearer 令牌：`--token` 或 `TPDC_TOKEN` |
-| **C** | 需要申请 | 只给页面链接，不绕过申请 |
-
-标签不等于实际权限：有的 B 类数据集登录后仍会返回「未查询到对应 FTP 账户」——那说明还需要单独申请，登录本身不够；也有的 C 类数据集对已授权账号可以直接下。以接口实际返回为准，工具会把服务端原因原样报出来。拿不准就用 `status <id>` 探测一遍，它会区分「无权限」和「服务端瞬时错误」这两种看起来一样的东西。
-
 ## 常见问题
 
-**为什么慢？** TPDC 白天限速，单连接约 100 KB/s，4 路约 0.4 MB/s；02:00–10:00 更快。
+**为什么慢？** 本项目以往观察到白天限速，单连接约 100 KB/s，4 路约 0.4 MB/s；02:00–10:00 更快。
 
-**为什么只有 4 路？** 每 IP 最多 5 个连接，第 6 个会 `421`。
+**为什么只有 4 路？** 项目遇到过每 IP 最多 5 个连接的限制，第 6 个会 `421`。
 
 **为什么没有 `.prj`？** 数据集本身没带；说明只写“大地坐标系”，没有 datum。工具不猜。
 
 **中断了怎么办？** 重跑同一条 `download`，完成的跳过，`.seg` 续传。
-
-## 使用边界
-
-非官方工具，与 TPDC 无隶属关系；用的是网页内部接口，可能随时变更；不绕过登录/申请。密码永不经过工具——登录发生在 TPDC 自己的页面上；`auth` 只把几小时有效的会话令牌存在本机 `~/.tpdc-fetch/credentials.json`（`auth --logout/--purge` 随时清除），不运行 `auth` 则凭据只在内存里、不落盘；实时面板与登录浏览器只绑定 127.0.0.1。数据版权与引用以 TPDC 页面为准。
 
 ## 许可证
 
