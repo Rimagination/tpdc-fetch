@@ -114,3 +114,22 @@ The software is provided as is, without warranty. The authors and contributors a
 Observe TPDC's terms, data agreements, copyright and dataset-specific citation rules. Limit concurrency and request frequency. Do not use this tool for bulk scraping, resale or bypassing access controls. Apply for restricted datasets through TPDC. You are responsible for safeguarding credentials and for consequences of leaks or account sharing.
 
 TPDC operators can open an issue about service impact or inappropriate content so the affected feature can be adjusted or removed.
+
+## About the author
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp"><img src="https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp" width="800" alt="Contact card for 川柏同学 with GitHub handle Rimagination and a WeChat QR code. Open the full-size image."></a>
+</p>
+
+## Star History
+
+<p align="center">
+  <a href="https://www.star-history.com/?repos=Rimagination%2Ftpdc-fetch&amp;type=date&amp;legend=top-left">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Rimagination%2Ftpdc-fetch&amp;type=date&amp;legend=top-left&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Rimagination%2Ftpdc-fetch&amp;type=date&amp;legend=top-left&amp;theme=light" width="720" alt="GitHub star history for Rimagination/tpdc-fetch">
+    </picture>
+  </a>
+</p>
+
+[Open the interactive Star History chart](https://www.star-history.com/?repos=Rimagination%2Ftpdc-fetch&type=date&legend=top-left)

@@ -121,3 +121,22 @@ MIT · [LICENSE](LICENSE) · 详细用法见 [SKILL.md](SKILL.md)
 - **遵守站点规则**：使用即表示你同意遵守 TPDC 的服务条款、数据使用协议与版权声明。数据的授权范围与引用方式以 TPDC 官方页面为准；请合理控制并发与频率，不将工具用于批量爬取、转售或任何绕过访问控制的用途。需要申请的数据请走官方申请流程。
 - **凭据自担**：通过 `auth` 保管的会话令牌、你手动传入的 Cookie 均由使用者自行保管；因凭据泄露或账号共享造成的后果由使用者承担。
 - **联系**：若 TPDC 方认为本工具影响其服务，或内容有不妥之处，请提 issue 联系，我们会及时调整或下架相关功能。
+
+## 作者名片
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp"><img src="https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp" width="800" alt="川柏同学的名片，含 GitHub 账号 Rimagination 和微信二维码。点击查看原图。"></a>
+</p>
+
+## Star History
+
+<p align="center">
+  <a href="https://www.star-history.com/?repos=Rimagination%2Ftpdc-fetch&amp;type=date&amp;legend=top-left">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Rimagination%2Ftpdc-fetch&amp;type=date&amp;legend=top-left&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Rimagination%2Ftpdc-fetch&amp;type=date&amp;legend=top-left&amp;theme=light" width="720" alt="GitHub Star 变化曲线 · Rimagination/tpdc-fetch">
+    </picture>
+  </a>
+</p>
+
+[查看交互版 Star History](https://www.star-history.com/?repos=Rimagination%2Ftpdc-fetch&type=date&legend=top-left)
