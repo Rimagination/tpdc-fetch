@@ -7,6 +7,8 @@
 
 </div>
 
+<div align="center">
+
 # TPDC Fetch
 
 [简体中文](./README.md) · **English**
@@ -14,6 +16,8 @@
 **Search the National Tibetan Plateau Data Center (TPDC) and download authorized datasets.** Compare dates, coverage, resolution and access conditions before transferring files.
 
 [Quick start](#quick-start) · [Access](#access) · [FAQ](#faq) · [Task examples](examples/)
+
+</div>
 
 <a href="./assets/desert-download-result.webp"><img src="./assets/desert-download-result-thumb.webp" width="620" alt="Example download with 43 files totaling 7.3 MB, metadata, manifest and citation"></a>
 

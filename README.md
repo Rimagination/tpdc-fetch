@@ -7,6 +7,8 @@
 
 </div>
 
+<div align="center">
+
 # TPDC Fetch
 
 **简体中文** · [English](./README.en.md)
@@ -14,6 +16,8 @@
 **用自然语言检索国家青藏高原科学数据中心（TPDC）的数据集，比较时间范围、分辨率与访问条件，再下载获准使用的文件。**
 
 [开始使用](#开始使用) · [访问权限](#访问权限) · [常见问题](#常见问题) · [任务示例](examples/)
+
+</div>
 
 <a href="./assets/desert-download-result.webp"><img src="./assets/desert-download-result-thumb.webp" width="620" alt="下载完成：43 个文件、7.3 MB，附数据说明、manifest 与引用"></a>
 
